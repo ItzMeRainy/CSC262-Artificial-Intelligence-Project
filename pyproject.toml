@@ -1,0 +1,21 @@
+[project]
+name = "artificial-intelligence-project"
+version = "0.1.0"
+description = "Python project for CSC262 - Artificial intelligence at COMSATS University Islamabad"
+readme = "README.md"
+authors = [
+    { name = "Rayyan Yasir", email = "rayyanyasirk@gmail.com" },
+    { name = "Mustafa Azam"},
+    { name = "Pashmeenay Shehzad"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "pygame-ce>=2.5.8",
+]
+
+[project.scripts]
+artificial-intelligence-project = "artificial_intelligence_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
