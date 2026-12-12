@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-artificial-intelligence-project = "artificial_intelligence_project:main"
+project = "artificial_intelligence_project.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.9,<0.13.0"]
