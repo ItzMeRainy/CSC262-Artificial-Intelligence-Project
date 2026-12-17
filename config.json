@@ -1,6 +1,7 @@
 {
-    "windowWidth": 1920,
-    "windowHeight": 1080,
+    "windowWidth": 1280,
+    "windowHeight": 720,
+    "frameRate": 60,
     "fullScreen": false,
     "masterVolume": 1.0
 }
