@@ -1,9 +1,9 @@
 import pygame
 from artificial_intelligence_project.gameClock import gameClock
+from artificial_intelligence_project.config import ConfigFileHandler
 
 # ================= CONSTANTS =================
 WINDOW_TITLE: str = "Placeholder Title"
-FLAGS: int = 0
 
 FPS = int
 FPS_OPTIONS: tuple[FPS, ...] = (
@@ -33,21 +33,28 @@ RESOLUTION_OPTIONS: tuple[RESOLUTION, ...] = (
 def main() -> None:
     pygame.init()
 
+    # Initialize In-Game Settings
+    flags: int = 0
+    configFileHandler: ConfigFileHandler = ConfigFileHandler("config.json")
+    config = configFileHandler.load()
+
+    windowWidth: int    = config["windowWidth"]
+    windowHeight: int   = config["windowHeight"]
+    frameRate: int      = config["frameRate"]
+    flags |= pygame.FULLSCREEN if config["fullScreen"] else 0
+    masterVolume: float = config["masterVolume"]
+    
     # Initialize Window
-    window: pygame.Surface = pygame.display.set_mode(size = RESOLUTION_OPTIONS[0], flags = FLAGS)
+    window: pygame.Surface = pygame.display.set_mode(size = (windowWidth, windowHeight), flags = flags)
     pygame.display.set_caption(WINDOW_TITLE)
 
     # Initialize Time
-    clock = gameClock()
-
-    # Initialize In-Game Settings
-    fps = 60
-    ...
+    clock: gameClock = gameClock()
 
     # Game loop
     running: bool = True
     while running: 
-        dt: float = clock.getDeltaTime(fps)
+        dt: float = clock.getDeltaTime(frameRate)
 
         # Events
         event: pygame.Event
